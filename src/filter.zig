@@ -90,14 +90,14 @@ pub fn DerivativeFilter(comptime T: type) type {
 
         /// Copies image data into the filter's working arrays
         fn initializeData(image: []u8, width: usize, height: usize, orig_img: []T, dx_img: []T, dy_img: []T) void {
-            for (0..width * height) |i| {
-                orig_img[i] = @floatFromInt(image[i]);
-                dx_img[i] = @floatFromInt(image[i]);
-            }
-
             for (0..height) |y| {
                 for (0..width) |x| {
-                    dy_img[y * width + x] = @floatFromInt(image[x * width + y]);
+                    const src_index = y * width + x;
+                    const value: T = @floatFromInt(image[src_index]);
+
+                    orig_img[src_index] = value;
+                    dx_img[src_index] = value;
+                    dy_img[x * width + y] = value;
                 }
             }
         }
